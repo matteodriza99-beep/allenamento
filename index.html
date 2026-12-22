@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Allenamento</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#000000">
+<style>
+body{margin:0;background:#000;color:#f2f4f5;font:18px -apple-system,sans-serif;padding:calc(24px + env(safe-area-inset-top)) 20px}
+h1{font-size:40px;margin:0 0 24px}
+label{display:flex;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid #2a2d31}
+input{width:28px;height:28px;accent-color:#b6f23a}
+</style>
+</head>
+<body>
+<h1>Oggi</h1>
+<label><input type="checkbox" id="a">Riscaldamento</label>
+<label><input type="checkbox" id="b">Flessioni: 20</label>
+<label><input type="checkbox" id="c">Stretching</label>
+<script>
+const oggi = new Date().toDateString();
+for (const box of document.querySelectorAll('input')) {
+  box.checked = localStorage.getItem(box.id) === oggi;
+  box.onchange = () => localStorage.setItem(box.id, box.checked ? oggi : '');
+}
+</script>
+</body>
+</html>
